@@ -11,13 +11,129 @@ class EmployeeAnalyzer {
   // Parse CSV data
   parseCSV() {
     // Split into rows and process
-    // Convert to employee objects
+    const rows = this.rawData.trim().split('\n');
+    const headers = rows[0].split(',');
+    
+    // Process each data row (skip header)
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      
+      // Parse CSV row handling quoted values
+      const values = this.parseCSVRow(row);
+      
+      if (values.length === headers.length) {
+        // Create employee object
+        const employee = {
+          name: values[0].replace(/^"(.*)"$/, '$1'), // Remove quotes if present
+          department: values[1],
+          salary: this.parseSalary(values[2]), // Parse salary handling different formats
+          start_date: values[3]
+        };
+        
+        this.employees.push(employee);
+      }
+    }
   }
   
-  // Analyze by department
+  // Helper method to parse CSV row with proper quote handling
+  parseCSVRow(row) {
+    const values = [];
+    let currentValue = '';
+    let inQuotes = false;
+    
+    for (let i = 0; i < row.length; i++) {
+      const char = row[i];
+      
+      if (char === '"') {
+        inQuotes = !inQuotes;
+        currentValue += char;
+      } else if (char === ',' && !inQuotes) {
+        values.push(currentValue);
+        currentValue = '';
+      } else {
+        currentValue += char;
+      }
+    }
+    
+    // Add the last value
+    values.push(currentValue);
+    
+    return values;
+  }
+  
+  /**
+   * Parses salary value handling different number formats
+   * @param {string} salaryStr - Salary string from CSV
+   * @returns {number} Parsed salary as integer
+   * @example
+   * this.parseSalary('85.000') // returns 85000
+   * this.parseSalary('75000') // returns 75000
+   */
+  parseSalary(salaryStr) {
+    // Remove any commas first
+    let cleanSalary = salaryStr.replace(/,/g, '');
+    
+    // Handle European format where period is thousands separator
+    // If there's a period followed by exactly 3 digits, treat as thousands separator
+    if (/\.\d{3}$/.test(cleanSalary)) {
+      cleanSalary = cleanSalary.replace('.', '');
+    }
+    
+    return parseInt(cleanSalary, 10);
+  }
+  
+  /**
+   * Groups employees by department and calculates statistics
+   * Populates this.departments object with aggregated data
+   * @returns {void} Updates this.departments with calculated metrics
+   */
   analyzeDepartments() {
     // Group by department
     // Calculate statistics per department
+    this.departments = {};
+    
+    // Group employees by department
+    for (const employee of this.employees) {
+      const dept = employee.department;
+      
+      if (!this.departments[dept]) {
+        this.departments[dept] = {
+          name: dept,
+          employees: [],
+          employee_count: 0,
+          total_budget: 0,
+          average_salary: 0,
+          highest_paid: null
+        };
+      }
+      
+      this.departments[dept].employees.push(employee);
+    }
+    
+    // Calculate statistics for each department
+    for (const dept in this.departments) {
+      const department = this.departments[dept];
+      const employees = department.employees;
+      
+      // Calculate basic metrics
+      department.employee_count = employees.length;
+      department.total_budget = employees.reduce((sum, emp) => sum + emp.salary, 0);
+      department.average_salary = Math.round(department.total_budget / department.employee_count);
+      
+      // Find highest paid employee
+      department.highest_paid = employees.reduce((highest, emp) => 
+        emp.salary > highest.salary ? emp : highest
+      );
+      
+      // Format highest paid for output (only name and salary)
+      department.highest_paid = {
+        name: department.highest_paid.name,
+        salary: department.highest_paid.salary
+      };
+      
+      // Remove employees array as it's not needed in final output
+      delete department.employees;
+    }
   }
   
   // Generate final report

@@ -1,0 +1,25 @@
+---
+globs: *.js,*.ts,*.jsx,*.tsx
+description: JSDoc documentation requirements for functions
+---
+
+# JSDoc Requirements
+
+Always add JSDoc comments to all functions with:
+- Description of function purpose  
+- `@param {type} name - Description` for parameters
+- `@returns {type} Description` for return values
+- `@throws {Error} Description` if function can throw
+- `@example` for public functions
+
+**Format:**
+```javascript
+/**
+ * Parses CSV data into employee objects
+ * @param {string} data - Raw CSV string
+ * @returns {Object[]} Array of employee objects
+ * @throws {Error} When CSV format is invalid
+ * @example
+ * const employees = parseCSV(csvData);
+ */
+```

@@ -1,0 +1,40 @@
+---
+description: JSDoc examples for this specific project's functions
+---
+
+# Project JSDoc Examples
+
+```javascript
+/**
+ * Creates new EmployeeAnalyzer instance
+ * @param {string} csvFilePath - Path to CSV file
+ * @throws {Error} When file cannot be read
+ */
+constructor(csvFilePath) {}
+
+/**
+ * Parses CSV data into employee objects
+ * @returns {void} Populates this.employees array
+ * @throws {Error} When CSV format is invalid
+ */
+parseCSV() {}
+
+/**
+ * Parses single CSV row with quote handling
+ * @param {string} row - CSV row string
+ * @returns {string[]} Array of field values
+ */
+parseCSVRow(row) {}
+
+/**
+ * Groups employees by department with statistics
+ * @returns {void} Updates this.departments object
+ */
+analyzeDepartments() {}
+
+/**
+ * Generates final employee analysis report
+ * @returns {Object} Complete report with metrics and rankings
+ */
+generateReport() {}
+```
