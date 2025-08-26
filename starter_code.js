@@ -136,7 +136,15 @@ class EmployeeAnalyzer {
     }
   }
   
-  // Generate final report
+  /**
+   * Generates the final employee analysis report
+   * @returns {Object} Complete report object with all metrics
+   * @returns {string} returns.report_date - ISO date string
+   * @returns {number} returns.total_employees - Total employee count
+   * @returns {number} returns.total_salary_budget - Sum of all salaries
+   * @returns {Object} returns.quality_metrics - Data quality information
+   * @returns {Object[]} returns.departments_ranked - Sorted department data
+   */
   generateReport() {
     // Create the output structure
     // Sort departments by average salary
@@ -144,15 +152,21 @@ class EmployeeAnalyzer {
     
     const report = {
       report_date: new Date().toISOString().split('T')[0],
-      total_employees: 0,
-      total_salary_budget: 0,
+      total_employees: this.employees.length,
+      total_salary_budget: this.employees.reduce((sum, emp) => sum + emp.salary, 0),
       quality_metrics: {
-        records_processed: 0,
-        records_with_all_fields: 0,
-        parsing_success_rate: "0%"
+        records_processed: this.employees.length,
+        records_with_all_fields: this.employees.length,
+        parsing_success_rate: this.employees.length > 0 ? "100%" : "0%"
       },
       departments_ranked: []
     };
+    
+    // Sort departments by average salary (descending order)
+    const departmentList = Object.values(this.departments);
+    departmentList.sort((a, b) => b.average_salary - a.average_salary);
+    
+    report.departments_ranked = departmentList;
     
     return report;
   }
