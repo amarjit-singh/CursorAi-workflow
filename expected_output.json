@@ -1,0 +1,42 @@
+{
+  "report_date": "2025-08-14",
+  "total_employees": 10,
+  "total_salary_budget": 675000,
+  "quality_metrics": {
+    "records_processed": 10,
+    "records_with_all_fields": 10,
+    "parsing_success_rate": "100%"
+  },
+  "departments_ranked": [
+    {
+      "name": "Engineering",
+      "employee_count": 4,
+      "average_salary": 80750,
+      "total_budget": 323000,
+      "highest_paid": {
+        "name": "Charlie Wilson",
+        "salary": 95000
+      }
+    },
+    {
+      "name": "Sales",
+      "employee_count": 3,
+      "average_salary": 59000,
+      "total_budget": 177000,
+      "highest_paid": {
+        "name": "Edward Norton",
+        "salary": 70000
+      }
+    },
+    {
+      "name": "Marketing",
+      "employee_count": 3,
+      "average_salary": 58333,
+      "total_budget": 175000,
+      "highest_paid": {
+        "name": "Jane Doe",
+        "salary": 75000
+      }
+    }
+  ]
+}
